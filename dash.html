@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Management Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .stat-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .car-card {
+            transition: all 0.3s ease;
+        }
+        
+        .car-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-full">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-indigo-600">🚗 RTO Pro</h1>
+                    </div>
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-4">
+                            <a href="#" class="nav-link bg-indigo-100 text-indigo-700 px-3 py-2 rounded-md text-sm font-medium">Dashboard</a>
+                            <a href="#" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Fleet</a>
+                            <a href="#" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Maintenance</a>
+                            <a href="#" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Reports</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                        + Add Vehicle
+                    </button>
+                    <div class="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white font-medium">
+                        JD
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-gray-900">Dashboard Overview</h2>
+            <p class="text-gray-600 mt-2">Monitor and manage your vehicle fleet efficiently</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="stat-card bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                        🚗
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Total Vehicles</p>
+                        <p class="text-2xl font-bold text-gray-900" id="totalVehicles">24</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-green-100 text-green-600">
+                        ✅
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Active</p>
+                        <p class="text-2xl font-bold text-gray-900" id="activeVehicles">18</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                        🔧
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Maintenance</p>
+                        <p class="text-2xl font-bold text-gray-900" id="maintenanceVehicles">4</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-red-100 text-red-600">
+                        ⚠️
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Out of Service</p>
+                        <p class="text-2xl font-bold text-gray-900" id="outOfServiceVehicles">2</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions & Recent Activity -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+                <div class="space-y-3">
+                    <button class="w-full text-left p-3 rounded-lg bg-indigo-50 hover:bg-indigo-100 transition-colors">
+                        <div class="flex items-center">
+                            <span class="text-indigo-600 mr-3">📋</span>
+                            <span class="text-gray-900 font-medium">Schedule Maintenance</span>
+                        </div>
+                    </button>
+                    <button class="w-full text-left p-3 rounded-lg bg-green-50 hover:bg-green-100 transition-colors">
+                        <div class="flex items-center">
+                            <span class="text-green-600 mr-3">📊</span>
+                            <span class="text-gray-900 font-medium">Generate Report</span>
+                        </div>
+                    </button>
+                    <button class="w-full text-left p-3 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors">
+                        <div class="flex items-center">
+                            <span class="text-blue-600 mr-3">🔍</span>
+                            <span class="text-gray-900 font-medium">Vehicle Inspection</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="lg:col-span-2 bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
+                <div class="space-y-4" id="activityList">
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">Vehicle BMW X5 - Service Completed</p>
+                            <p class="text-xs text-gray-500">2 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">New vehicle added - Tesla Model 3</p>
+                            <p class="text-xs text-gray-500">5 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="w-2 h-2 bg-yellow-500 rounded-full mr-3"></div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">Maintenance reminder - Ford Transit</p>
+                            <p class="text-xs text-gray-500">1 day ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vehicle Fleet -->
+        <div class="bg-white rounded-xl shadow-md border border-gray-100">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-gray-900">Vehicle Fleet</h3>
+                    <div class="flex space-x-2">
+                        <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm" id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="out-of-service">Out of Service</option>
+                        </select>
+                        <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            Export
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="vehicleGrid">
+                    <!-- Vehicle cards will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample vehicle data
+        const vehicles = [
+            {
+                id: 1,
+                make: "BMW",
+                model: "X5",
+                year: 2022,
+                license: "ABC-123",
+                status: "active",
+                mileage: 15420,
+                lastService: "2024-01-15",
+                driver: "John Smith"
+            },
+            {
+                id: 2,
+                make: "Tesla",
+                model: "Model 3",
+                year: 2023,
+                license: "XYZ-789",
+                status: "active",
+                mileage: 8750,
+                lastService: "2024-02-01",
+                driver: "Sarah Johnson"
+            },
+            {
+                id: 3,
+                make: "Ford",
+                model: "Transit",
+                year: 2021,
+                license: "DEF-456",
+                status: "maintenance",
+                mileage: 45200,
+                lastService: "2024-01-20",
+                driver: "Mike Wilson"
+            },
+            {
+                id: 4,
+                make: "Mercedes",
+                model: "Sprinter",
+                year: 2020,
+                license: "GHI-789",
+                status: "active",
+                mileage: 62100,
+                lastService: "2024-01-10",
+                driver: "Lisa Brown"
+            },
+            {
+                id: 5,
+                make: "Toyota",
+                model: "Camry",
+                year: 2022,
+                license: "JKL-012",
+                status: "out-of-service",
+                mileage: 28900,
+                lastService: "2023-12-15",
+                driver: "David Lee"
+            },
+            {
+                id: 6,
+                make: "Honda",
+                model: "Civic",
+                year: 2023,
+                license: "MNO-345",
+                status: "active",
+                mileage: 12300,
+                lastService: "2024-01-25",
+                driver: "Emma Davis"
+            }
+        ];
+
+        // Function to get status badge
+        function getStatusBadge(status) {
+            const badges = {
+                'active': '<span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Active</span>',
+                'maintenance': '<span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">Maintenance</span>',
+                'out-of-service': '<span class="px-2 py-1 text-xs font-medium bg-red-100 text-red-800 rounded-full">Out of Service</span>'
+            };
+            return badges[status] || badges['active'];
+        }
+
+        // Function to render vehicles
+        function renderVehicles(vehiclesToRender = vehicles) {
+            const vehicleGrid = document.getElementById('vehicleGrid');
+            vehicleGrid.innerHTML = '';
+
+            vehiclesToRender.forEach(vehicle => {
+                const vehicleCard = document.createElement('div');
+                vehicleCard.className = 'car-card bg-gray-50 rounded-lg p-4 border border-gray-200';
+                vehicleCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">${vehicle.year} ${vehicle.make} ${vehicle.model}</h4>
+                            <p class="text-sm text-gray-600">${vehicle.license}</p>
+                        </div>
+                        ${getStatusBadge(vehicle.status)}
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Driver:</span>
+                            <span class="font-medium">${vehicle.driver}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Mileage:</span>
+                            <span class="font-medium">${vehicle.mileage.toLocaleString()} mi</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Last Service:</span>
+                            <span class="font-medium">${new Date(vehicle.lastService).toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex space-x-2">
+                        <button class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-3 rounded text-sm font-medium transition-colors">
+                            View Details
+                        </button>
+                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-3 rounded text-sm font-medium transition-colors">
+                            Edit
+                        </button>
+                    </div>
+                `;
+                vehicleGrid.appendChild(vehicleCard);
+            });
+        }
+
+        // Function to update statistics
+        function updateStats() {
+            const total = vehicles.length;
+            const active = vehicles.filter(v => v.status === 'active').length;
+            const maintenance = vehicles.filter(v => v.status === 'maintenance').length;
+            const outOfService = vehicles.filter(v => v.status === 'out-of-service').length;
+
+            document.getElementById('totalVehicles').textContent = total;
+            document.getElementById('activeVehicles').textContent = active;
+            document.getElementById('maintenanceVehicles').textContent = maintenance;
+            document.getElementById('outOfServiceVehicles').textContent = outOfService;
+        }
+
+        // Filter functionality
+        document.getElementById('statusFilter').addEventListener('change', function(e) {
+            const filterValue = e.target.value;
+            let filteredVehicles = vehicles;
+
+            if (filterValue !== 'all') {
+                filteredVehicles = vehicles.filter(vehicle => vehicle.status === filterValue);
+            }
+
+            renderVehicles(filteredVehicles);
+        });
+
+        // Add click handlers for navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => {
+                    l.classList.remove('bg-indigo-100', 'text-indigo-700');
+                    l.classList.add('text-gray-600', 'hover:text-indigo-600');
+                });
+                // Add active class to clicked link
+                this.classList.remove('text-gray-600', 'hover:text-indigo-600');
+                this.classList.add('bg-indigo-100', 'text-indigo-700');
+            });
+        });
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStats();
+            renderVehicles();
+            
+            // Add fade-in animation to main content
+            document.querySelector('.max-w-7xl').classList.add('fade-in');
+        });
+
+        // Add some interactivity to quick action buttons
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Schedule Maintenance') || 
+                button.textContent.includes('Generate Report') || 
+                button.textContent.includes('Vehicle Inspection')) {
+                button.addEventListener('click', function() {
+                    alert(`${this.textContent.trim()} feature would be implemented here!`);
+                });
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98b2870e373b4708',t:'MTc1OTg5Mzg5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
